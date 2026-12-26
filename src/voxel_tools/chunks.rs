@@ -129,6 +129,11 @@ impl Chunks {
         self.chunk_mesh_map.get_mut(chunk_pos)
     }
 
+    #[inline]
+    pub(crate) fn get_chunk_data(&self, chunk_pos: &cgmath::Vector3<i32>) -> Option<&Chunk> {
+        self.chunk_data_map.get(chunk_pos)
+    }
+
     pub fn build_chunk_data(
         &mut self,
         chunk_pos: cgmath::Vector3<i32>,
